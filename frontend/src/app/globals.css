@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* 配色（基本設計書 5.1・5.5） */
+@theme {
+  --color-pale: #fff5f7; /* 淡いピンク（区切り・カードの下地） */
+  --color-main: #ffc1d6; /* メインのボタン */
+  --color-main-ink: #4a2e39; /* メインのボタンの文字 */
+  --color-accent: #c2185b; /* 強調の文字・選択中のナビ */
+  --color-line: #f3d9e1; /* 枠線 */
+  --color-ink: #4a4a4a; /* 文字（基本） */
+  --color-sub: #757575; /* 文字（補足） */
+  --color-warn: #d32f2f; /* 注意喚起 */
+  --color-warn-bg: #fff0f0;
+  --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* キーボード操作で選んでいる場所を分かりやすくする */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
