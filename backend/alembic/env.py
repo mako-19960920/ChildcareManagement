@@ -18,8 +18,8 @@ if config.config_file_name is not None:
 from app.config import settings  # noqa: E402
 from app.database import Base  # noqa: E402
 
-# テーブル定義（app/models.py）は実装の工程で作成し、ここで読み込む。
-# import app.models  # noqa: F401,E402
+# テーブル定義を読み込み、Base.metadata に登録する。
+import app.models  # noqa: F401,E402
 
 config.set_main_option("sqlalchemy.url", settings.database_url)
 target_metadata = Base.metadata

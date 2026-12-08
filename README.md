@@ -55,6 +55,13 @@ Python のライブラリのバージョンは [backend/requirements.txt](backen
 
 停止：API・画面は `Ctrl + C`、データベースは `docker compose stop`。
 
+## テスト・架空データ（`backend` フォルダで）
+
+| 目的 | コマンド | 説明 |
+| --- | --- | --- |
+| 自動テスト | `.venv\Scripts\python.exe -m pytest` | テスト用データベース（`childcare_test`）だけを使う。接続先がテスト用でなければ、始める前に止まる |
+| 架空データの投入 | `.venv\Scripts\python.exe -m scripts.seed` | 開発用データベースの子ども・予定を全件削除してから入れ直す。`yes` と入力したときだけ実行する |
+
 ## 注意
 
 - ログイン機能がないため、実際の個人情報・健康情報は登録せず、架空のデータのみを使ってください。
