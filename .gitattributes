@@ -1,0 +1,3 @@
+# 改行コードを自動で扱う。シェルスクリプトは Linux（Docker）で動くため、必ず LF にする。
+* text=auto
+*.sh text eol=lf
