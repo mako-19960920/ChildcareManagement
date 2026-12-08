@@ -1,0 +1,35 @@
+# ローカル開発用の MySQL（MySQL Community Edition 8.4）
+# 起動: docker compose up -d   停止: docker compose stop
+# 設定値（パスワードなど）は同じフォルダの .env から読み込む（.env.example を参照）。
+name: childcare
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: childcare-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      # 開発用データベースとユーザー（このユーザーは開発用データベースだけを操作できる）
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      # テスト用データベースとユーザー（docker/mysql/init で作成。テスト用データベースだけを操作できる）
+      MYSQL_TEST_DATABASE: ${MYSQL_TEST_DATABASE}
+      MYSQL_TEST_USER: ${MYSQL_TEST_USER}
+      MYSQL_TEST_PASSWORD: ${MYSQL_TEST_PASSWORD}
+      TZ: Asia/Tokyo
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci"]
+    ports:
+      # 自分の PC からだけ接続できるようにする（外部からは接続できない）
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  mysql-data:

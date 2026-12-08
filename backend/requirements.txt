@@ -1,0 +1,11 @@
+# バックエンドで使うライブラリ（Python 3.15 で動作確認済みのバージョンに固定）
+fastapi==0.165.2
+uvicorn==0.56.0
+sqlalchemy==2.1.10
+alembic==1.20.1
+pydantic-settings==2.16.4
+pymysql==1.2.4
+cryptography==51.0.1
+# テスト用
+pytest==9.2.0
+httpx==0.29.0
