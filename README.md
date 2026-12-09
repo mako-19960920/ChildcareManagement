@@ -9,6 +9,7 @@
 - [要件定義書](docs/requirements.md)
 - [基本設計書](docs/basic-design.md)
 - [詳細設計書](docs/detailed-design.md)
+- [テスト結果報告書（総合テスト）](docs/test-report.md)
 
 ## 開発環境
 
