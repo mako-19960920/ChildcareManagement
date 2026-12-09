@@ -1,69 +1,120 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+// SC-01 ホーム
+
+import { TriangleExclamationPoint } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { Dot } from "@/components/ChildDots";
+import CompletionChecks from "@/components/CompletionChecks";
+import { Loading, NoChildrenNotice } from "@/components/EmptyState";
+import ErrorMessage from "@/components/ErrorMessage";
+import { AddButton, PageHeader } from "@/components/Navigation";
+import ScheduleCard, { ScheduleCardList } from "@/components/ScheduleCard";
+import { AgeLabel } from "@/components/StatusLabel";
+import { api, errorMessage } from "@/lib/api";
+import { formatShortDate, groupByDate } from "@/lib/format";
+import type { Home } from "@/lib/types";
+
+export default function HomePage() {
+  const [home, setHome] = useState<Home | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let ignore = false;
+    api
+      .getHome()
+      .then((data) => !ignore && setHome(data))
+      .catch((e) => !ignore && setError(errorMessage(e)));
+    return () => {
+      ignore = true;
+    };
+  }, []);
+
+  // 完了の変更後は、ホームのまとめを取得し直す（期限切れ欄から消えるなどの変化を反映するため）
+  async function reload() {
+    setHome(await api.getHome());
+  }
+
+  function showError(message: string | null) {
+    setError(message);
+    if (message) window.scrollTo({ top: 0 });
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      <PageHeader title="ホーム" actions={<AddButton href="/schedules/new" label="予定" />} />
+      <ErrorMessage message={error} />
+
+      {!home ? (
+        !error && <Loading />
+      ) : (
+        <>
+          <section className="mb-6">
+            <h2 className="mb-2 font-bold">子ども</h2>
+            {home.children.length === 0 ? (
+              <NoChildrenNotice />
+            ) : (
+              // 折り返して並べる（スマホ2列・PC 4列）。人数が増えても全員が一度に見える
+              <ul className="grid grid-cols-2 gap-2 md:grid-cols-4">
+                {home.children.map((child) => (
+                  <li key={child.id} className="min-w-0">
+                    <Link
+                      href={`/children/detail?id=${child.id}`}
+                      className="flex h-full min-h-14 items-center gap-2 rounded-2xl border border-line bg-white px-3 py-2 hover:bg-pale"
+                    >
+                      <Dot color={child.theme_color} size={16} />
+                      <span className="flex min-w-0 flex-col items-start">
+                        <span className="w-full truncate font-bold">{child.name}</span>
+                        <AgeLabel child={child} />
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          {home.overdue.length > 0 && (
+            <section className="mb-6 rounded-2xl bg-warn-bg p-3">
+              <h2 className="mb-2 flex items-center gap-2 font-bold text-warn">
+                <TriangleExclamationPoint size={20} aria-hidden />
+                期限を過ぎた未完了の予定（{home.overdue.length}件）
+              </h2>
+              <ul className="space-y-2">
+                {home.overdue.map((schedule) => (
+                  <li key={schedule.id}>
+                    <ScheduleCard schedule={schedule} showDate>
+                      <CompletionChecks schedule={schedule} onUpdated={reload} onError={showError} />
+                    </ScheduleCard>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <section className="mb-6">
+            <h2 className="mb-2 font-bold">
+              今日の予定 <span className="ml-1 font-normal text-sub">{formatShortDate(home.today)}</span>
+            </h2>
+            <ScheduleCardList schedules={home.today_schedules} markOverdue />
+          </section>
+
+          <section className="mb-6">
+            <h2 className="mb-2 font-bold">今後7日間の予定</h2>
+            {home.next_7_days.length === 0 ? (
+              <ScheduleCardList schedules={[]} />
+            ) : (
+              groupByDate(home.next_7_days).map(([date, schedules]) => (
+                <div key={date} className="mb-3">
+                  <h3 className="mb-1 text-sm font-bold text-sub">{formatShortDate(date)}</h3>
+                  <ScheduleCardList schedules={schedules} />
+                </div>
+              ))
+            )}
+          </section>
+        </>
+      )}
+    </>
   );
 }
