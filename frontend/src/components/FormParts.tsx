@@ -7,7 +7,7 @@ import { FieldError } from "./ErrorMessage";
 
 export function inputClass(error?: string) {
   return `block w-full min-h-11 rounded-xl border bg-white px-3 py-2 text-base ${
-    error ? "border-warn" : "border-line focus:border-accent"
+    error ? "border-warn" : "border-field focus:border-accent"
   }`;
 }
 
@@ -91,7 +91,7 @@ export function Segmented<T extends string>({ name, options, value, onChange, al
             aria-pressed={selected}
             onClick={() => onChange(selected && allowUnset ? "" : option.value)}
             className={`min-h-11 rounded-full border px-5 ${
-              selected ? "border-accent bg-pale font-bold text-accent" : "border-line bg-white hover:bg-pale"
+              selected ? "border-accent bg-pale font-bold text-accent" : "border-field bg-white hover:bg-pale"
             }`}
           >
             {option.label}
@@ -106,7 +106,7 @@ export function Segmented<T extends string>({ name, options, value, onChange, al
 export function FormActions({ saving, onCancel }: { saving: boolean; onCancel: () => void }) {
   return (
     <div className="mt-8 flex justify-between gap-3">
-      <button type="button" onClick={onCancel} className="min-h-11 rounded-full border border-line px-6 hover:bg-pale">
+      <button type="button" onClick={onCancel} className="min-h-11 rounded-full border border-field px-6 hover:bg-pale">
         キャンセル
       </button>
       <button

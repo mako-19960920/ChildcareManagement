@@ -22,15 +22,16 @@ export const BLOOD_TYPES: Record<BloodType, string> = { A: "A", B: "B", O: "O", 
 export const ALLERGY_STATUSES: Record<AllergyStatus, string> = { yes: "あり", no: "なし", unknown: "不明" };
 export const TIME_TYPES: Record<TimeType, string> = { timed: "時間指定", undecided: "時間未定", all_day: "終日" };
 
-export const THEME_COLORS: Record<ThemeColor, { name: string; hex: string }> = {
-  sakura: { name: "さくら", hex: "#F8BBD0" },
-  peach: { name: "ピーチ", hex: "#FFCCBC" },
-  lemon: { name: "レモン", hex: "#FFF59D" },
-  leaf: { name: "リーフ", hex: "#C5E1A5" },
-  mint: { name: "ミント", hex: "#B2DFDB" },
-  sky: { name: "スカイ", hex: "#B3E5FC" },
-  lavender: { name: "ラベンダー", hex: "#D1C4E9" },
-  milktea: { name: "ミルクティー", hex: "#D7CCC8" },
+// hex：パステルカラー（塗り）。edge：同じ色味の濃い色（縁取り。白い背景でも色を見分けやすくする）
+export const THEME_COLORS: Record<ThemeColor, { name: string; hex: string; edge: string }> = {
+  sakura: { name: "さくら", hex: "#F8BBD0", edge: "#D9638F" },
+  peach: { name: "ピーチ", hex: "#FFCCBC", edge: "#E57A52" },
+  lemon: { name: "レモン", hex: "#FFF59D", edge: "#C9AE10" },
+  leaf: { name: "リーフ", hex: "#C5E1A5", edge: "#6FA33A" },
+  mint: { name: "ミント", hex: "#B2DFDB", edge: "#3E9E94" },
+  sky: { name: "スカイ", hex: "#B3E5FC", edge: "#2B96CC" },
+  lavender: { name: "ラベンダー", hex: "#D1C4E9", edge: "#8466C2" },
+  milktea: { name: "ミルクティー", hex: "#D7CCC8", edge: "#957A70" },
 };
 
 export const CATEGORIES: Record<Category, { label: string; icon: LucideIcon }> = {

@@ -28,7 +28,7 @@ export function FilterButton({ open, filter, onClick }: { open: boolean; filter:
       onClick={onClick}
       aria-expanded={open}
       className={`flex min-h-11 items-center gap-1 rounded-full border px-4 ${
-        active ? "border-accent bg-pale font-bold text-accent" : "border-line hover:bg-pale"
+        active ? "border-accent bg-pale font-bold text-accent" : "border-field hover:bg-pale"
       }`}
     >
       <Funnel size={18} aria-hidden />
@@ -44,7 +44,7 @@ function Chip({ selected, onClick, children }: { selected: boolean; onClick: () 
       aria-pressed={selected}
       onClick={onClick}
       className={`flex min-h-11 items-center gap-2 rounded-full border px-4 ${
-        selected ? "border-accent bg-pale font-bold text-accent" : "border-line bg-white hover:bg-pale"
+        selected ? "border-accent bg-pale font-bold text-accent" : "border-field bg-white hover:bg-pale"
       }`}
     >
       {children}
@@ -111,7 +111,7 @@ export default function FilterPanel({ open, onClose, childrenList, filter, onCha
             type="button"
             onClick={() => onChange(EMPTY_FILTER)}
             disabled={!isFiltered(filter)}
-            className="min-h-11 rounded-full border border-line px-5 hover:bg-pale disabled:opacity-50"
+            className="min-h-11 rounded-full border border-field px-5 hover:bg-pale disabled:opacity-50"
           >
             解除
           </button>

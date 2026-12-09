@@ -55,16 +55,19 @@ export default function HomePage() {
             {home.children.length === 0 ? (
               <NoChildrenNotice />
             ) : (
-              <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2">
+              // 折り返して並べる（スマホ2列・PC 4列）。人数が増えても全員が一度に見える
+              <ul className="grid grid-cols-2 gap-2 md:grid-cols-4">
                 {home.children.map((child) => (
-                  <li key={child.id} className="shrink-0">
+                  <li key={child.id} className="min-w-0">
                     <Link
                       href={`/children/detail?id=${child.id}`}
-                      className="flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-4 whitespace-nowrap hover:bg-pale"
+                      className="flex h-full min-h-14 items-center gap-2 rounded-2xl border border-line bg-white px-3 py-2 hover:bg-pale"
                     >
-                      <Dot color={child.theme_color} />
-                      <span className="font-bold">{child.name}</span>
-                      <AgeLabel child={child} />
+                      <Dot color={child.theme_color} size={16} />
+                      <span className="flex min-w-0 flex-col items-start">
+                        <span className="w-full truncate font-bold">{child.name}</span>
+                        <AgeLabel child={child} />
+                      </span>
                     </Link>
                   </li>
                 ))}

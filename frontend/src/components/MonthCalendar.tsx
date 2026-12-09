@@ -9,6 +9,12 @@ import type { Schedule } from "@/lib/types";
 import ChildDots from "./ChildDots";
 
 const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
+/** 日付の色：日曜は赤、土曜は青 */
+const WEEKDAY_TEXT = ["text-[#d32f2f]", "", "", "", "", "", "text-[#1565c0]"];
+/** マスの背景：土日は薄い色 */
+const WEEKDAY_BG = ["bg-[#fff4f5]", "bg-white", "bg-white", "bg-white", "bg-white", "bg-white", "bg-[#f1f6fd]"];
+/** 罫線の色 */
+const RULE = "border-[#eadde2]";
 
 type MonthCalendarProps = {
   /** 表示する月（"2026-12"） */
@@ -43,9 +49,13 @@ export default function MonthCalendar({ month, today, selected, schedules, onSel
     byDate.set(schedule.schedule_date, [...(byDate.get(schedule.schedule_date) ?? []), schedule]);
   }
 
+  const days = Array.from({ length: daysInMonth }, (_, i) => `${month}-${String(i + 1).padStart(2, "0")}`);
+  // 最後の週も7マスそろえて、罫線を最後まで引く
+  const trailing = (7 - ((firstWeekday + daysInMonth) % 7)) % 7;
   const cells: (string | null)[] = [
     ...Array<null>(firstWeekday).fill(null),
-    ...Array.from({ length: daysInMonth }, (_, i) => `${month}-${String(i + 1).padStart(2, "0")}`),
+    ...days,
+    ...Array<null>(trailing).fill(null),
   ];
 
   return (
@@ -72,18 +82,20 @@ export default function MonthCalendar({ month, today, selected, schedules, onSel
         </button>
       </div>
 
-      <div className="grid grid-cols-7 gap-1">
+      <div className="grid grid-cols-7 pb-1">
         {WEEKDAYS.map((weekday, i) => (
-          <div
-            key={weekday}
-            className={`text-center text-xs ${i === 0 ? "text-accent" : i === 6 ? "text-[#1565c0]" : "text-sub"}`}
-          >
+          <div key={weekday} className={`text-center text-sm font-bold ${WEEKDAY_TEXT[i] || "text-sub"}`}>
             {weekday}
           </div>
         ))}
+      </div>
 
+      {/* 日付ごとに薄い罫線で区切る（外枠は上・左、各マスは右・下の線） */}
+      <div className={`grid grid-cols-7 border-t border-l ${RULE}`}>
         {cells.map((date, index) => {
-          if (!date) return <div key={`blank-${index}`} />;
+          const weekday = index % 7;
+          const cellClass = `border-r border-b ${RULE} ${WEEKDAY_BG[weekday]}`;
+          if (!date) return <div key={`blank-${index}`} className={cellClass} />;
           const day = Number(date.slice(8));
           const daySchedules = byDate.get(date) ?? [];
           const isToday = date === today;
@@ -95,13 +107,13 @@ export default function MonthCalendar({ month, today, selected, schedules, onSel
               onClick={() => onSelect(date)}
               aria-pressed={isSelected}
               aria-label={`${monthNumber}月${day}日${isToday ? "（今日）" : ""} 予定${daySchedules.length}件`}
-              className={`flex min-h-14 min-w-0 flex-col items-center gap-0.5 rounded-lg border p-1 hover:bg-pale md:min-h-24 md:items-stretch ${
-                isSelected ? "border-accent ring-1 ring-accent" : "border-transparent"
+              className={`flex min-h-14 min-w-0 flex-col items-center gap-0.5 p-1 hover:brightness-[0.96] md:min-h-28 md:items-stretch ${cellClass} ${
+                isSelected ? "ring-2 ring-accent ring-inset" : ""
               }`}
             >
               <span
                 className={`flex size-7 shrink-0 items-center justify-center rounded-full text-sm md:self-start ${
-                  isToday ? "bg-main font-bold text-main-ink" : ""
+                  isToday ? "bg-main font-bold text-main-ink" : WEEKDAY_TEXT[weekday]
                 }`}
               >
                 {day}
@@ -109,7 +121,7 @@ export default function MonthCalendar({ month, today, selected, schedules, onSel
 
               {/* スマホ：子どもの色の点 */}
               <span className="md:hidden">
-                <ChildDots items={uniqueChildren(daySchedules)} max={4} size={8} />
+                <ChildDots items={uniqueChildren(daySchedules)} max={4} size={9} />
               </span>
 
               {/* PC：予定を最大3件 */}
@@ -117,19 +129,19 @@ export default function MonthCalendar({ month, today, selected, schedules, onSel
                 {daySchedules.slice(0, 3).map((schedule) => (
                   <span
                     key={schedule.id}
-                    className={`flex items-center gap-1 text-xs ${
-                      schedule.completion_status === "completed" ? "opacity-55" : ""
+                    className={`flex items-center gap-1 text-sm leading-5 ${
+                      schedule.completion_status === "completed" ? "opacity-60" : ""
                     }`}
                   >
                     <span className="flex shrink-0">
-                      <ChildDots items={schedule.children} size={8} />
+                      <ChildDots items={schedule.children} size={10} />
                     </span>
                     <span className="shrink-0 text-sub">{shortTime(schedule)}</span>
                     <span className="truncate">{schedule.title}</span>
                   </span>
                 ))}
                 {daySchedules.length > 3 && (
-                  <span className="block text-xs text-sub">他{daySchedules.length - 3}件</span>
+                  <span className="block text-sm leading-5 text-sub">他{daySchedules.length - 3}件</span>
                 )}
               </span>
             </button>

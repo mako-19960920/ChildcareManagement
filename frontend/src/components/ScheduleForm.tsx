@@ -107,9 +107,16 @@ export default function ScheduleForm({ initial, childrenList, onSave, onCancel, 
                 aria-pressed={selected}
                 onClick={() => toggleChild(child.id)}
                 className={`flex min-h-11 items-center gap-2 rounded-full border px-4 ${
-                  selected ? "border-accent font-bold" : "border-line bg-white hover:bg-pale"
+                  selected ? "border-2 font-bold" : "border-field bg-white hover:bg-pale"
                 }`}
-                style={selected ? { backgroundColor: THEME_COLORS[child.theme_color].hex } : undefined}
+                style={
+                  selected
+                    ? {
+                        backgroundColor: THEME_COLORS[child.theme_color].hex,
+                        borderColor: THEME_COLORS[child.theme_color].edge,
+                      }
+                    : undefined
+                }
               >
                 {selected ? <Check size={16} aria-hidden /> : <Dot color={child.theme_color} />}
                 {child.name}
@@ -119,7 +126,7 @@ export default function ScheduleForm({ initial, childrenList, onSave, onCancel, 
           <button
             type="button"
             onClick={() => setChildIds(childrenList.map((child) => child.id))}
-            className="min-h-11 rounded-full border border-line px-4 hover:bg-pale"
+            className="min-h-11 rounded-full border border-field px-4 hover:bg-pale"
           >
             全員
           </button>

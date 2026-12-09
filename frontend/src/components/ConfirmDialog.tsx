@@ -39,7 +39,7 @@ export default function ConfirmDialog({ open, children, busy = false, onCancel, 
           type="button"
           onClick={onCancel}
           disabled={busy}
-          className="min-h-11 rounded-full border border-line px-5 hover:bg-pale disabled:opacity-50"
+          className="min-h-11 rounded-full border border-field px-5 hover:bg-pale disabled:opacity-50"
         >
           キャンセル
         </button>

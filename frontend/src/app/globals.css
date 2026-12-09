@@ -6,9 +6,10 @@
   --color-main: #ffc1d6; /* メインのボタン */
   --color-main-ink: #4a2e39; /* メインのボタンの文字 */
   --color-accent: #c2185b; /* 強調の文字・選択中のナビ */
-  --color-line: #f3d9e1; /* 枠線 */
+  --color-line: #f3d9e1; /* 枠線（カード・区切り） */
+  --color-field: #b48594; /* 入力欄・選択ボタンの枠線（白い背景との明るさの差を 3:1 以上にする） */
   --color-ink: #4a4a4a; /* 文字（基本） */
-  --color-sub: #757575; /* 文字（補足） */
+  --color-sub: #616161; /* 文字（補足）。読みやすさのため、設計の目安 #757575 より少し濃くする */
   --color-warn: #d32f2f; /* 注意喚起 */
   --color-warn-bg: #fff0f0;
   --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;

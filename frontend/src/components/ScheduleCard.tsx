@@ -29,9 +29,9 @@ export default function ScheduleCard({ schedule, showDate, markOverdue, children
     <div className="rounded-2xl border border-line bg-white">
       <Link
         href={`/schedules/detail?id=${schedule.id}`}
-        className={`flex gap-3 rounded-2xl p-3 hover:bg-pale ${done ? "opacity-55" : ""}`}
+        className={`flex gap-3 rounded-2xl p-3 hover:bg-pale ${done ? "opacity-60" : ""}`}
       >
-        <span className="mt-1.5 w-7 shrink-0">
+        <span className="mt-1.5 w-9 shrink-0">
           <ChildDots items={schedule.children} />
         </span>
         <span className="min-w-0 flex-1">

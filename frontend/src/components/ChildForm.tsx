@@ -211,10 +211,10 @@ export default function ChildForm({ initial, onSave, onCancel, notFoundMessage }
                 aria-label={THEME_COLORS[color].name}
                 title={THEME_COLORS[color].name}
                 onClick={() => setThemeColor(color)}
-                className={`flex size-11 items-center justify-center rounded-full border border-[#cfcfcf] ${
+                className={`flex size-11 items-center justify-center rounded-full border-2 ${
                   selected ? "ring-2 ring-accent ring-offset-2" : ""
                 }`}
-                style={{ backgroundColor: THEME_COLORS[color].hex }}
+                style={{ backgroundColor: THEME_COLORS[color].hex, borderColor: THEME_COLORS[color].edge }}
               >
                 {selected && <Check size={20} className="text-ink" aria-hidden />}
               </button>
