@@ -22,6 +22,22 @@ body {
   line-height: 1.6;
 }
 
+/* iPhone・iPad の Safari だけ：日付・時刻の入力欄は Safari 独自の見た目と最小幅を持ち、
+   指定した幅に縮まずにはみ出すため、独自の見た目をやめてほかの入力欄と同じ幅・左寄せにする。
+   （-webkit-touch-callout は iPhone・iPad の Safari だけが対応しているので、PC には効かない） */
+@supports (-webkit-touch-callout: none) {
+  input[type="date"],
+  input[type="time"] {
+    -webkit-appearance: none;
+    appearance: none;
+    min-width: 0;
+  }
+  input[type="date"]::-webkit-date-and-time-value,
+  input[type="time"]::-webkit-date-and-time-value {
+    text-align: left;
+  }
+}
+
 /* キーボード操作で選んでいる場所を分かりやすくする */
 :focus-visible {
   outline: 2px solid var(--color-accent);
