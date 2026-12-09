@@ -182,7 +182,7 @@ export default function ScheduleForm({ initial, childrenList, onSave, onCancel, 
       {timeType === "timed" && (
         <div className="mb-5">
           <div className="flex items-start gap-2">
-            <div className="flex-1">
+            <div className="min-w-0 flex-1">
               <label htmlFor="start_time" className="mb-1 block font-bold">
                 開始時間
               </label>
@@ -194,10 +194,10 @@ export default function ScheduleForm({ initial, childrenList, onSave, onCancel, 
                 {...errorProps("start_time", errors.start_time)}
               />
             </div>
-            <span className="mt-10" aria-hidden>
+            <span className="mt-10 shrink-0" aria-hidden>
               〜
             </span>
-            <div className="flex-1">
+            <div className="min-w-0 flex-1">
               <label htmlFor="end_time" className="mb-1 block font-bold">
                 終了時間
               </label>
